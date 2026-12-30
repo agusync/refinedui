@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/components/registry/SuggestionCards.tsx","./src/components/shell/AppShell.tsx","./src/components/shell/ThemeContext.tsx","./src/data/navigation.ts","./src/pages/ComponentsGalleryPage.tsx","./src/pages/IntroductionPage.tsx","./src/pages/PlaceholderPage.tsx","./src/pages/SuggestionCardsPage.tsx"],"version":"5.9.3"}

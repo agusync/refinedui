@@ -1,0 +1,116 @@
+@keyframes rui-sc-word {
+  0% {
+    opacity: 0;
+    filter: blur(4px);
+    color: var(--rui-sc-stream-from);
+    transform: translateY(2px);
+  }
+  45% {
+    opacity: 1;
+    filter: blur(0);
+    color: var(--rui-sc-stream-from);
+    transform: none;
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    color: var(--rui-sc-c);
+    transform: none;
+  }
+}
+
+@keyframes rui-sc-shimmer {
+  100% {
+    background-position: -200% 0px;
+  }
+}
+
+@keyframes rui-sc-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rui-sc-breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.rui-sc {
+  --rui-sc-peek: 8px;
+  --rui-sc-stream-from: color-mix(in oklab, var(--foreground) 22%, var(--background));
+  --rui-sc-stagger: 22ms;
+}
+
+.rui-sc[data-style="modern"] {
+  --rui-sc-peek: 7px;
+}
+
+.rui-sc .rui-sc-w {
+  display: inline-block;
+  animation-name: rui-sc-word;
+  animation-duration: 0.56s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  animation-delay: calc(var(--i) * var(--rui-sc-stagger));
+}
+
+.rui-sc .rui-sc-static .rui-sc-w,
+.rui-sc .rui-sc-static .rui-sc-av {
+  animation: none;
+}
+
+.rui-sc .rui-sc-thinking .rui-sc-label {
+  animation: 1.1s linear 0s infinite normal none running rui-sc-shimmer;
+}
+
+.rui-sc .rui-sc-thinking .rui-sc-copy > * {
+  opacity: 0.35;
+  filter: blur(1.5px);
+}
+
+.rui-sc .rui-sc-pop .rui-sc-av {
+  animation: 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 normal both running rui-sc-pop;
+}
+
+.rui-sc .rui-sc-pop .rui-sc-av:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.rui-sc .rui-sc-pop .rui-sc-av:nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.rui-sc .rui-sc-btn.sim-hover {
+  background: var(--muted);
+}
+
+.rui-sc .rui-sc-btn.rui-sc-primary.sim-hover {
+  background: color-mix(in oklab, var(--primary) 86%, var(--background));
+}
+
+.rui-sc .rui-sc-btn.sim-press {
+  transform: scale(0.92);
+}
+
+.rui-sc .rui-sc-breathe {
+  animation: 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0s infinite normal none running rui-sc-breathe;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rui-sc .rui-sc-w,
+  .rui-sc .rui-sc-pop .rui-sc-av {
+    animation-duration: 1ms;
+    animation-delay: 0s;
+  }
+
+  .rui-sc .rui-sc-thinking .rui-sc-label {
+    animation: none;
+  }
+}
