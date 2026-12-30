@@ -33,6 +33,7 @@
     "pixelmatch": "^8.0.0",
     "playwright": "^1.66.1",
     "pngjs": "^7.0.0",
+    "rea-agents": "^7.2.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "vite": "^6.4.6"
