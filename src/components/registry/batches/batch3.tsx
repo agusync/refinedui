@@ -5043,39 +5043,39 @@ const DEFAULT_GALLERY3_ITEMS: GalleryCardItem[] = [
 // Demo wrappers + BATCH_3 registry export
 // ============================================================================
 
-const EmailCard1Demo: React.FC<{ variant?: StyleVariant }> = ({ variant }) => (
+const EmailCard1Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="flex min-h-[520px] w-full items-start justify-center px-4 pt-12 pb-8">
-    <EmailCard1 emails={DEFAULT_EMAILS} label="Inbox" variant={variant ?? 'classic'} />
+    <EmailCard1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} emails={DEFAULT_EMAILS} label="Inbox" variant={variant ?? 'classic'} />
   </div>
 );
 
-const EmptyState1Demo: React.FC<{ variant?: StyleVariant }> = ({ variant }) => (
+const EmptyState1Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="flex min-h-[480px] w-full items-start justify-center px-4 pt-14 pb-10">
-    <EmptyState1 {...DEFAULT_EMPTY_STATE_1} variant={variant ?? 'classic'} />
+    <EmptyState1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} {...DEFAULT_EMPTY_STATE_1} variant={variant ?? 'classic'} />
   </div>
 );
 
-const EmptyState2Demo: React.FC<{ variant?: StyleVariant }> = ({ variant }) => (
+const EmptyState2Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="flex min-h-[420px] w-full items-start justify-center px-4 pt-14 pb-10">
-    <EmptyState2 {...DEFAULT_EMPTY_STATE_2} variant={variant ?? 'classic'} />
+    <EmptyState2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} {...DEFAULT_EMPTY_STATE_2} variant={variant ?? 'classic'} />
   </div>
 );
 
-const EmptyState3Demo: React.FC<{ variant?: StyleVariant }> = ({ variant }) => (
+const EmptyState3Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="flex min-h-[480px] w-full items-start justify-center px-4 pt-14 pb-10">
-    <EmptyState3 {...DEFAULT_EMPTY_STATE_3} variant={variant ?? 'classic'} />
+    <EmptyState3 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} {...DEFAULT_EMPTY_STATE_3} variant={variant ?? 'classic'} />
   </div>
 );
 
-const EmptyState4Demo: React.FC<{ variant?: StyleVariant }> = ({ variant }) => (
+const EmptyState4Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="flex min-h-[460px] w-full items-start justify-center px-4 pt-14 pb-10">
-    <EmptyState4 {...DEFAULT_EMPTY_STATE_4} variant={variant ?? 'classic'} />
+    <EmptyState4 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} {...DEFAULT_EMPTY_STATE_4} variant={variant ?? 'classic'} />
   </div>
 );
 
-const EventSelection2Demo: React.FC<{ variant?: StyleVariant }> = ({ variant }) => (
+const EventSelection2Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="flex min-h-[520px] w-full items-center justify-center px-4 py-12">
-    <EventSelection2
+    <EventSelection2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       options={DEFAULT_EVENT_OPTIONS_2}
       defaultValue="purchase"
       label="Event to track"
@@ -5084,9 +5084,9 @@ const EventSelection2Demo: React.FC<{ variant?: StyleVariant }> = ({ variant }) 
   </div>
 );
 
-const EventSelectionDemo: React.FC<{ variant?: StyleVariant }> = ({ variant }) => (
+const EventSelectionDemo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="flex min-h-[340px] w-full items-center justify-center px-4 py-12">
-    <EventSelection
+    <EventSelection autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       options={DEFAULT_EVENT_OPTIONS_1}
       defaultValue="purchase"
       label="Event to track"
@@ -5095,9 +5095,9 @@ const EventSelectionDemo: React.FC<{ variant?: StyleVariant }> = ({ variant }) =
   </div>
 );
 
-const FaqAccordion1Demo: React.FC<{ variant?: StyleVariant }> = ({ variant }) => (
+const FaqAccordion1Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="mx-auto flex w-full max-w-[688px] justify-center px-4 py-10">
-    <FaqAccordion1
+    <FaqAccordion1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       items={DEFAULT_FAQ1_ITEMS.slice(0, 4)}
       defaultValue={['buying']}
       variant={variant || 'classic'}
@@ -5105,9 +5105,9 @@ const FaqAccordion1Demo: React.FC<{ variant?: StyleVariant }> = ({ variant }) =>
   </div>
 );
 
-const FaqAccordion2Demo: React.FC<{ variant?: StyleVariant }> = ({ variant }) => (
+const FaqAccordion2Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="flex min-h-[600px] w-full items-start justify-center px-4 pt-10 pb-8">
-    <FaqAccordion2
+    <FaqAccordion2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       items={DEFAULT_FAQ2_ITEMS}
       categories={DEFAULT_FAQ2_CATEGORIES}
       contactHref="mailto:support@louisnguyen.co"
@@ -5116,9 +5116,9 @@ const FaqAccordion2Demo: React.FC<{ variant?: StyleVariant }> = ({ variant }) =>
   </div>
 );
 
-const FaqAccordion3Demo: React.FC<{ variant?: StyleVariant }> = ({ variant }) => (
+const FaqAccordion3Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="mx-auto flex w-full max-w-[688px] justify-center px-4 py-10">
-    <FaqAccordion3
+    <FaqAccordion3 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       items={DEFAULT_FAQ3_ITEMS.slice(0, 4)}
       defaultValue={['buying']}
       variant={variant || 'classic'}
@@ -5126,9 +5126,9 @@ const FaqAccordion3Demo: React.FC<{ variant?: StyleVariant }> = ({ variant }) =>
   </div>
 );
 
-const GalleryCard1Demo: React.FC<{ variant?: StyleVariant }> = ({ variant }) => (
+const GalleryCard1Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="mx-auto w-full max-w-[760px] px-4 py-10">
-    <GalleryGrid1
+    <GalleryGrid1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       items={DEFAULT_GALLERY1_ITEMS.slice(0, 2)}
       label="Featured items"
       variant={variant || 'classic'}
@@ -5136,9 +5136,9 @@ const GalleryCard1Demo: React.FC<{ variant?: StyleVariant }> = ({ variant }) => 
   </div>
 );
 
-const GalleryCard2Demo: React.FC<{ variant?: StyleVariant }> = ({ variant }) => (
+const GalleryCard2Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="mx-auto w-full max-w-[540px] px-4 py-10">
-    <GalleryGrid2
+    <GalleryGrid2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       items={DEFAULT_GALLERY2_ITEMS.slice(0, 3)}
       label="Featured items"
       variant={variant || 'classic'}
@@ -5146,9 +5146,9 @@ const GalleryCard2Demo: React.FC<{ variant?: StyleVariant }> = ({ variant }) => 
   </div>
 );
 
-const GalleryCard3Demo: React.FC<{ variant?: StyleVariant }> = ({ variant }) => (
+const GalleryCard3Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="mx-auto w-full max-w-[760px] px-4 py-10">
-    <GalleryGrid3
+    <GalleryGrid3 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       items={DEFAULT_GALLERY3_ITEMS.slice(0, 2)}
       label="Featured items"
       variant={variant || 'classic'}
@@ -5156,7 +5156,7 @@ const GalleryCard3Demo: React.FC<{ variant?: StyleVariant }> = ({ variant }) => 
   </div>
 );
 
-export const BATCH_3: Record<string, React.FC<{ variant?: 'classic' | 'modern' }>> = {
+export const BATCH_3: Record<string, React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }>> = {
   'email-card-1': EmailCard1Demo,
   'empty-state-1': EmptyState1Demo,
   'empty-state-2': EmptyState2Demo,

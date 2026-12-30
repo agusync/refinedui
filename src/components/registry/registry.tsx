@@ -20,17 +20,44 @@ import { BATCH_6 } from './batches/batch6';
 import { BATCH_7 } from './batches/batch7';
 import { BATCH_8 } from './batches/batch8';
 
-export type RegistryComponent = React.FC<{ variant?: 'classic' | 'modern' }>;
+export interface DemoHandle {
+  play: () => void;
+  pause: () => void;
+  replay: () => void;
+  stop: () => void;
+}
 
-const AiSuggestionCardsDemo: RegistryComponent = ({ variant }) => (
+export interface RegistryComponentProps {
+  variant?: 'classic' | 'modern';
+  autoplay?: boolean;
+  demoRef?: React.Ref<DemoHandle>;
+  onDemoChange?: (playing: boolean) => void;
+}
+
+export type RegistryComponent = React.FC<RegistryComponentProps>;
+
+const AiSuggestionCardsDemo: RegistryComponent = ({
+  variant,
+  autoplay,
+  demoRef,
+  onDemoChange,
+}) => (
   <SuggestionCards
     items={DEFAULT_SUGGESTIONS}
     models={SC_MODELS}
     variant={variant}
+    autoplay={autoplay}
+    demoRef={demoRef}
+    onDemoChange={onDemoChange}
   />
 );
 
-const AiPromptComposerDemo: RegistryComponent = ({ variant }) => (
+const AiPromptComposerDemo: RegistryComponent = ({
+  variant,
+  autoplay,
+  demoRef,
+  onDemoChange,
+}) => (
   <AiPromptComposer
     variant={variant}
     mentions={DEFAULT_MENTIONS}
@@ -40,6 +67,9 @@ const AiPromptComposerDemo: RegistryComponent = ({ variant }) => (
     actions={DEFAULT_ACTIONS}
     onVoiceMode={() => {}}
     onDictateChange={() => {}}
+    autoplay={autoplay}
+    demoRef={demoRef}
+    onDemoChange={onDemoChange}
   />
 );
 

@@ -699,10 +699,10 @@ export function AgentInbox() {
 const CW1_DEMO_EXPLANATION =
   "AgentInbox shows what your sales agent has drafted as a stack of suggestion cards. useSuggestions loads the drafts and gives back accept and dismiss; each card's buttons call them with that suggestion's id, so accepting applies the draft and dismissing removes it. SuggestionCards handles the rest: browsing, copying, regenerating and the keyboard shortcuts.";
 
-function CodeWindow1Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function CodeWindow1Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[620px] w-full items-start justify-center px-4 pt-10">
-      <CodeWindow1
+      <CodeWindow1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         title="agent-inbox.tsx"
         code={CW1_DEMO_CODE}
         explanation={CW1_DEMO_EXPLANATION}
@@ -1307,10 +1307,10 @@ export default function PricingPage() {
   },
 ];
 
-function CodeWindow2Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function CodeWindow2Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[640px] w-full items-start justify-center px-4 pt-10">
-      <CodeWindow2 files={CW2_DEMO_FILES} variant={variant || 'classic'} />
+      <CodeWindow2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} files={CW2_DEMO_FILES} variant={variant || 'classic'} />
     </div>
   );
 }
@@ -2220,12 +2220,12 @@ const CW3_DEMO_FILES: CodeWindow3File[] = [
   },
 ];
 
-function CodeWindow3Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function CodeWindow3Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   const [open, setOpen] = useState(true);
   return (
     <div className="flex min-h-[680px] w-full items-start justify-center px-4 pt-10">
       {open ? (
-        <CodeWindow3
+        <CodeWindow3 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
           files={CW3_DEMO_FILES}
           onClose={() => setOpen(false)}
           variant={variant || 'classic'}
@@ -2751,10 +2751,10 @@ const CW4_DEMO_DIFF = `@@ -8,5 +8,6 @@ function nextReminder
  }
 `;
 
-function CodeWindow4Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function CodeWindow4Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex w-full justify-center px-4 py-10">
-      <CodeWindow4
+      <CodeWindow4 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         path="src/billing/reminders.ts"
         diff={CW4_DEMO_DIFF}
         variant={variant || 'classic'}
@@ -3332,10 +3332,10 @@ const CW5_DEMO_DATA = {
     "This config points the CLI at a private registry called @refined. Every request to it sends your licence key in an X-License-Key header, read from the REFINED_LICENSE_KEY environment variable, so the key never lands in the repo. The rest tells the CLI where your CSS and folders live, so installed items import cleanly.",
 };
 
-function CodeWindow5Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function CodeWindow5Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[460px] w-full items-start justify-center px-4 pt-12 pb-8">
-      <CodeWindow5
+      <CodeWindow5 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         {...CW5_DEMO_DATA}
         variant={variant === 'modern' ? 'modern' : 'classic'}
       />
@@ -4328,10 +4328,10 @@ async function cmdk1Ask(q: string): Promise<CommandKAskResult> {
   };
 }
 
-function CommandKPanel1Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function CommandKPanel1Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex justify-center">
-      <CommandKPanel1
+      <CommandKPanel1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         items={CMDK1_ITEMS}
         categories={CMDK1_CATEGORIES}
         agent={{ name: 'your agent' }}
@@ -4986,10 +4986,10 @@ const CMDK2_RECENT = [
   .map((id) => CMDK2_ITEMS.find((it) => it.id === id))
   .filter((x): x is CommandKItem => !!x);
 
-function CommandKPanel2Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function CommandKPanel2Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex justify-center px-4 py-10">
-      <CommandKPanel2
+      <CommandKPanel2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         items={CMDK2_ITEMS}
         recent={CMDK2_RECENT}
         recentTotal={129}
@@ -5645,10 +5645,10 @@ const SLACK_TOOLS: IntegrationTool[] = [
   },
 ];
 
-function ConnectIntegrationDemo({ variant }: { variant?: 'classic' | 'modern' }) {
+function ConnectIntegrationDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[680px] w-full items-start justify-center px-4 py-12">
-      <ConnectIntegration
+      <ConnectIntegration autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         name="Slack"
         icon={<SlackLogo />}
         domain="app.slack.com"
@@ -6342,10 +6342,10 @@ const CRM_TOP_ACTION: CrmCustomerAction = {
 const CRM_EXPLANATION =
   'Vertex Financial is a mid-sized fintech in San Francisco, founded in 2012 by James Karen Lee, with 200–500 people. Lee is your main contact. Five teammates work the account, so check recent notes before reaching out, and keep the contract terms handy if they ask about renewal.';
 
-function CrmCustomerDrawerDemo({ variant }: { variant?: 'classic' | 'modern' }) {
+function CrmCustomerDrawerDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[920px] w-full items-start justify-center px-4 pt-10">
-      <CrmCustomerDrawer
+      <CrmCustomerDrawer autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         customer={CRM_DEMO_CUSTOMER}
         actions={CRM_ACTIONS}
         topAction={CRM_TOP_ACTION}
@@ -6836,10 +6836,10 @@ const CAS_DEMO_CUSTOMER: CustomerAiSummaryCustomer = {
     'Vertex Financial is a mid-market wealth manager on the Growth plan since 2023, with 42 seats across three offices. Usage is up 18% this quarter, mostly in reporting. Their contract renews on 14 March; Jane last spoke with their COO two weeks ago about adding the compliance module. One open ticket (SSO setup) is waiting on their IT team.',
 };
 
-function CustomerAiSummaryDemo({ variant }: { variant?: 'classic' | 'modern' }) {
+function CustomerAiSummaryDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[460px] w-full items-start justify-center px-4 pt-12 pb-8">
-      <CustomerAiSummary
+      <CustomerAiSummary autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         customer={CAS_DEMO_CUSTOMER}
         email="ops@vertexfin.com"
         variant={variant === 'modern' ? 'modern' : 'classic'}
@@ -7215,10 +7215,10 @@ const DNS_DEMO_RECORDS: DnsRecord[] = [
   { type: 'CNAME', name: 'trx.yourcompany.com', value: 'key.refinedui.com' },
 ];
 
-function DnsInstructionDemo({ variant }: { variant?: 'classic' | 'modern' }) {
+function DnsInstructionDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[440px] w-full items-center justify-center px-4 py-12">
-      <DnsInstruction
+      <DnsInstruction autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         records={DNS_DEMO_RECORDS}
         variant={variant === 'modern' ? 'modern' : 'classic'}
       />
@@ -7553,10 +7553,10 @@ const DOC1_DEMO_FILE: DocumentCardFile = {
   url: 'https://example.com/files/q3-report',
 };
 
-function DocumentCard1Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function DocumentCard1Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="mx-auto flex w-full max-w-[640px] flex-col items-center gap-4 px-4 py-12">
-      <DocumentCard1
+      <DocumentCard1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         file={DOC1_DEMO_FILE}
         onDownload={() => new Promise((r) => setTimeout(r, 1400))}
         variant={variant || 'classic'}
@@ -7865,10 +7865,10 @@ const DOC2_DEMO_FILE: DocumentCardFile = {
   url: 'https://files.acme.com/reports/q3-sales.pdf',
 };
 
-function DocumentCard2Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function DocumentCard2Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center px-4 py-12">
-      <DocumentCard2
+      <DocumentCard2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         file={DOC2_DEMO_FILE}
         onDownload={() => new Promise((r) => setTimeout(r, 1400))}
         variant={variant === 'modern' ? 'modern' : 'classic'}
@@ -7881,7 +7881,7 @@ function DocumentCard2Demo({ variant }: { variant?: 'classic' | 'modern' }) {
 // Registry export
 // ============================================================================
 
-export const BATCH_2: Record<string, React.FC<{ variant?: 'classic' | 'modern' }>> = {
+export const BATCH_2: Record<string, React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }>> = {
   'code-window-1': CodeWindow1Demo,
   'code-window-2': CodeWindow2Demo,
   'code-window-3': CodeWindow3Demo,

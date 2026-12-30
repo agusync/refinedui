@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
+  AlignLeft,
+  AlignRight,
   BookOpen,
   Blocks,
   Box,
@@ -29,9 +31,9 @@ import {
   Accessibility,
   FolderTree,
   History,
-  Menu,
 } from 'lucide-react';
 import { HEADER_NAV, SIDEBAR_GROUPS, NavItem } from '../../data/navigation';
+import { COMPONENTS_META } from '../../data/componentsMeta';
 import { useTheme, ThemePref, UiStyle, FontChoice } from './ThemeContext';
 
 function getSidebarIcon(href: string, groupId: string) {
@@ -87,13 +89,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setRadius,
     fontChoice,
     setFontChoice,
+    customizeOpen,
+    setCustomizeOpen,
   } = useTheme();
 
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [sidebarWidth, setSidebarWidth] = useState(228);
   const [isResizing, setIsResizing] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [customizeOpen, setCustomizeOpen] = useState(false);
+  const [siteMenuOpen, setSiteMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
@@ -103,6 +107,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: 0, behavior: 'auto' });
     setMobileMenuOpen(false);
+    setSiteMenuOpen(false);
   }, [location.pathname]);
 
   // Global keyboard shortcuts: Cmd/Ctrl+K, C, G
@@ -124,6 +129,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         setSearchOpen(false);
         setCustomizeOpen(false);
         setMobileMenuOpen(false);
+        setSiteMenuOpen(false);
         return;
       }
       if (inInput || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -162,6 +168,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     if (location.pathname.startsWith('/illustrations')) return 'Illustrations';
     if (location.pathname.startsWith('/pricing')) return 'Pricing';
     return 'Docs';
+  }, [location.pathname]);
+
+  const pageTitle = useMemo(() => {
+    if (location.pathname === '/components') return 'All Components';
+    if (location.pathname.startsWith('/components/')) {
+      const slug = location.pathname.replace('/components/', '').split('/')[0];
+      if (COMPONENTS_META[slug]?.title) return COMPONENTS_META[slug].title;
+    }
+    for (const g of SIDEBAR_GROUPS) {
+      const hit = g.items.find((i) => i.href === location.pathname);
+      if (hit) return hit.title;
+    }
+    if (location.pathname === '/pricing') return 'Pricing';
+    return 'Introduction';
   }, [location.pathname]);
 
   const allSearchItems = useMemo(() => {
@@ -320,25 +340,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-sidebar text-foreground">
-      {/* Top Header (52px) */}
-      <header className="flex h-[52px] shrink-0 items-center justify-between gap-2 px-3 py-2">
+      {/* Desktop Header (52px, lg+) */}
+      <header className="hidden h-[52px] shrink-0 items-center gap-2 px-3 py-2 lg:flex">
         {/* Left: Logo + Breadcrumb */}
         <div className="flex h-8 min-w-0 flex-1 items-center gap-1">
-          <button
-            type="button"
-            aria-label="Toggle menu"
-            onClick={() => setMobileMenuOpen((v) => !v)}
-            className="hairline mr-1 inline-flex size-8 cursor-pointer items-center justify-center rounded-[8px] bg-background text-foreground lg:hidden"
-          >
-            <Menu className="size-4" />
-          </button>
-
           {!sidebarOpen && (
             <button
               type="button"
               aria-label="Show sidebar"
               onClick={() => setSidebarOpen(true)}
-              className="hairline mr-1 hidden size-7 cursor-pointer items-center justify-center rounded-[8px] bg-background text-muted-foreground hover:text-foreground lg:inline-flex"
+              className="hairline mr-1 inline-flex size-7 cursor-pointer items-center justify-center rounded-[8px] bg-background text-muted-foreground hover:text-foreground"
             >
               <PanelLeftOpen className="size-3.5" />
             </button>
@@ -391,7 +402,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Center Nav */}
-        <nav aria-label="Site" className="hidden h-8 items-center gap-1 md:flex">
+        <nav aria-label="Site" className="flex h-8 items-center gap-1">
           {HEADER_NAV.map((item) => {
             const active =
               item.href === '/components'
@@ -423,23 +434,79 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             type="button"
             aria-expanded={customizeOpen}
             onClick={() => setCustomizeOpen((v) => !v)}
-            className="hairline inline-flex h-8 cursor-pointer items-center gap-2 rounded-[8px] bg-background px-2.5 text-sm leading-5 text-foreground shadow-[var(--shadow-xs)] transition-colors duration-[var(--dur-fast)] hover:bg-sidebar-accent"
+            className="hairline inline-flex h-8 shrink-0 cursor-pointer items-center gap-2 rounded-[8px] bg-background pr-2 pl-2.5 text-sm leading-5 whitespace-nowrap text-foreground shadow-[var(--shadow-xs)] transition-colors duration-[var(--dur-fast)] hover:bg-sidebar-accent"
           >
             <span>Customize</span>
-            <kbd className="hairline font-mono-ui inline-flex size-4 items-center justify-center rounded-[4px] bg-sidebar text-[11px] text-muted-foreground">
+            <kbd className="hairline font-mono-ui inline-flex size-4 shrink-0 items-center justify-center rounded-[4px] bg-background text-[10px] font-medium text-muted-foreground">
               C
             </kbd>
           </button>
 
           <Link
             to="/pricing"
-            className="inline-flex h-8 items-center gap-2 rounded-[8px] bg-primary px-3 text-sm leading-5 font-440 text-primary-foreground shadow-[var(--shadow-xs)] transition-opacity duration-[var(--dur-fast)] hover:opacity-90"
+            className="hairline inline-flex h-8 shrink-0 cursor-pointer items-center gap-2 rounded-[8px] bg-gradient-to-r from-foreground to-[#707070] pr-2 pl-2.5 text-sm leading-5 whitespace-nowrap text-background transition-all duration-[var(--dur-fast)] hover:brightness-110 dark:to-[#9a9a9a]"
           >
             <span>Get Access</span>
-            <kbd className="font-mono-ui inline-flex size-4 items-center justify-center rounded-[4px] border border-white/20 bg-white/10 text-[11px]">
+            <kbd className="hairline font-mono-ui inline-flex size-4 shrink-0 items-center justify-center rounded-[4px] bg-background text-[10px] font-medium text-muted-foreground">
               G
             </kbd>
           </Link>
+        </div>
+      </header>
+
+      {/* Mobile Header (52px, <lg) */}
+      <header className="flex h-[52px] shrink-0 items-center gap-2 px-3 py-2 lg:hidden">
+        <Link className="flex min-w-0 flex-1 items-center gap-1 rounded-[6px]" to="/docs/introduction">
+          <svg aria-hidden="true" width="32" height="32" viewBox="0 0 26 26" className="block shrink-0">
+            <rect width="26" height="26" rx="6" fill="#0a0d12" />
+            <rect width="26" height="26" rx="6" fill="url(#rui-logo-grad)" />
+            <rect
+              x="0.5415"
+              y="0.5415"
+              width="24.917"
+              height="24.917"
+              rx="5.4585"
+              fill="none"
+              stroke="#fff"
+              strokeOpacity="0.16"
+              strokeWidth="1.083"
+            />
+            <rect
+              x="5.3495"
+              y="9.6825"
+              width="15.301"
+              height="6.635"
+              rx="3.3175"
+              fill="none"
+              stroke="#fff"
+              strokeWidth="2.031"
+            />
+          </svg>
+          <span className="truncate px-1.5 text-sm leading-5 tracking-[-0.48px] text-foreground">
+            <span className="font-440">Refined</span> <span className="font-light">UI</span>
+          </span>
+        </Link>
+
+        <div className="flex items-center justify-end gap-1">
+          <Link
+            to="/pricing"
+            className="hairline inline-flex h-8 shrink-0 cursor-pointer items-center gap-2 rounded-[8px] bg-gradient-to-r from-foreground to-[#707070] pr-2 pl-2.5 text-sm leading-5 whitespace-nowrap text-background transition-all duration-[var(--dur-fast)] hover:brightness-110 dark:to-[#9a9a9a]"
+          >
+            <span>Get Access</span>
+            <kbd className="hairline font-mono-ui inline-flex size-4 shrink-0 items-center justify-center rounded-[4px] bg-background text-[10px] font-medium text-muted-foreground">
+              G
+            </kbd>
+          </Link>
+
+          <button
+            type="button"
+            aria-label="Open site menu"
+            aria-expanded={siteMenuOpen}
+            onClick={() => setSiteMenuOpen(true)}
+            className="hairline inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] bg-background p-2 text-foreground transition-colors duration-[var(--dur-fast)] hover:bg-sidebar-accent"
+          >
+            <AlignRight className="size-4" />
+          </button>
         </div>
       </header>
 
@@ -482,13 +549,101 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         )}
 
+        {/* Mobile Site Menu Drawer (right) */}
+        {siteMenuOpen && (
+          <div className="fixed inset-0 z-50 flex justify-end lg:hidden">
+            <div
+              className="fixed inset-0 bg-black/25 backdrop-blur-[1px]"
+              onClick={() => setSiteMenuOpen(false)}
+            />
+            <div className="relative z-10 flex h-full w-[min(300px,86vw)] flex-col border-l-[0.5px] border-border bg-sidebar shadow-lg">
+              <div className="flex h-[52px] items-center justify-between border-b-[0.5px] border-border px-3">
+                <span className="px-1.5 text-xs leading-4 font-440 text-muted-foreground">Menu</span>
+                <button
+                  type="button"
+                  aria-label="Close menu"
+                  onClick={() => setSiteMenuOpen(false)}
+                  className="hairline inline-flex size-8 cursor-pointer items-center justify-center rounded-[8px] bg-background p-2 text-foreground hover:bg-sidebar-accent"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
+              <nav aria-label="Site" className="flex flex-col gap-1 p-3">
+                {HEADER_NAV.map((item) => {
+                  const active =
+                    item.href === '/components'
+                      ? location.pathname.startsWith('/components')
+                      : item.href === '/docs/introduction'
+                      ? location.pathname.startsWith('/docs') && location.pathname !== '/docs/changelog'
+                      : location.pathname === item.href;
+                  return (
+                    <Link
+                      key={item.href}
+                      to={item.href}
+                      aria-current={active ? 'page' : undefined}
+                      onClick={() => setSiteMenuOpen(false)}
+                      className={`flex h-9 items-center rounded-[8px] border-[0.5px] px-2.5 text-sm transition-colors ${
+                        active
+                          ? 'border-border bg-background text-primary'
+                          : 'border-transparent text-muted-foreground hover:bg-sidebar-accent hover:text-foreground'
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSiteMenuOpen(false);
+                    setCustomizeOpen(true);
+                  }}
+                  className="hairline mt-2 flex h-9 cursor-pointer items-center justify-between rounded-[8px] bg-background px-2.5 text-sm text-foreground hover:bg-sidebar-accent"
+                >
+                  <span>Customize</span>
+                  <kbd className="hairline font-mono-ui inline-flex size-4 items-center justify-center rounded-[4px] bg-sidebar text-[10px] text-muted-foreground">
+                    C
+                  </kbd>
+                </button>
+              </nav>
+            </div>
+          </div>
+        )}
+
         {/* Main Content Surface */}
         <div className="relative flex min-w-0 flex-1 pb-1 transition-[padding] duration-[var(--dur-slow)] ease-[var(--ease-layout)] lg:pr-1">
           <div
             ref={scrollRef}
             className="hairline relative flex-1 overflow-y-auto overscroll-contain rounded-[12px] bg-background [overflow-anchor:none]"
           >
-            <div className="mx-auto w-full px-6 py-8 md:px-10 md:py-10">{children}</div>
+            {/* Mobile Sticky Sub-bar */}
+            <div className="sticky top-0 z-20 flex h-[52px] items-center gap-3 border-b-[0.5px] border-border bg-background/85 px-3 py-2 backdrop-blur-md lg:hidden">
+              <button
+                type="button"
+                aria-label="Open docs menu"
+                onClick={() => setMobileMenuOpen(true)}
+                className="hairline inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] bg-background p-2 text-foreground hover:bg-sidebar-accent"
+              >
+                <AlignLeft className="size-4" />
+              </button>
+              <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                <Command className="size-4 shrink-0 text-muted-foreground" />
+                <div className="flex min-w-0 items-center gap-2 text-sm leading-5 whitespace-nowrap">
+                  <span className="text-muted-foreground">{sectionLabel}</span>
+                  <span className="text-muted-foreground">/</span>
+                  <span className="truncate font-440 text-foreground">{pageTitle}</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                aria-label="Search docs"
+                onClick={() => setSearchOpen(true)}
+                className="hairline inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] bg-background p-2 text-foreground hover:bg-sidebar-accent"
+              >
+                <Search className="size-4" />
+              </button>
+            </div>
+            <div className="mx-auto w-full px-4 py-6 sm:px-6 md:px-10 md:py-10">{children}</div>
           </div>
 
           {/* Customize Slide-over Drawer */}

@@ -796,7 +796,7 @@ const PROMOTIONAL_MODAL_1_DATA = {
   secondaryLabel: 'Keep exploring',
 };
 
-const PromotionalModal1Demo: React.FC<{ variant?: Variant }> = ({ variant }) => {
+const PromotionalModal1Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => {
   const [open, setOpen] = useState(true);
   return (
     <div className="grid h-[560px] w-full place-items-center">
@@ -811,7 +811,7 @@ const PromotionalModal1Demo: React.FC<{ variant?: Variant }> = ({ variant }) => 
           </button>
         </div>
       )}
-      <PromotionalModal1
+      <PromotionalModal1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         {...PROMOTIONAL_MODAL_1_DATA}
         inline
         className="[grid-area:1/1]"
@@ -1171,7 +1171,7 @@ const PROMOTIONAL_MODAL_2_DATA = {
   secondaryLabel: 'Keep exploring',
 };
 
-const PromotionalModal2Demo: React.FC<{ variant?: Variant }> = ({ variant }) => {
+const PromotionalModal2Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => {
   const [open, setOpen] = useState(true);
   return (
     <div className="grid h-[460px] w-full place-items-center">
@@ -1186,7 +1186,7 @@ const PromotionalModal2Demo: React.FC<{ variant?: Variant }> = ({ variant }) => 
           </button>
         </div>
       )}
-      <PromotionalModal2
+      <PromotionalModal2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         {...PROMOTIONAL_MODAL_2_DATA}
         inline
         className="[grid-area:1/1]"
@@ -1848,13 +1848,13 @@ const SELECTIVE_COLUMNS: SelectiveColumn<CompanyRow>[] = [
   },
 ];
 
-const SelectiveTable1Demo: React.FC<{ variant?: Variant }> = ({ variant }) => {
+const SelectiveTable1Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => {
   const [rows, setRows] = useState(SELECTIVE_ROWS);
   const [deleted, setDeleted] = useState<CompanyRow[] | null>(null);
   return (
     <div className="mx-auto w-full max-w-[688px] px-4 py-10">
       <div className="flex flex-col gap-1">
-        <SelectiveTable1
+        <SelectiveTable1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
           columns={SELECTIVE_COLUMNS}
           rows={rows}
           rowKey={(r) => r.id}
@@ -2110,9 +2110,9 @@ const SETUP_STEPS: SetupStep[] = [
   { id: 'summary', title: 'Summary', description: 'Finalize the setup process' },
 ];
 
-const SetupProgressTrailDemo: React.FC<{ variant?: Variant }> = ({ variant }) => (
+const SetupProgressTrailDemo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="flex min-h-[560px] w-full items-center justify-center px-4 py-12">
-    <SetupProgressTrail
+    <SetupProgressTrail autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       steps={SETUP_STEPS}
       defaultCurrent={3}
       onStepClick={() => {}}
@@ -2933,14 +2933,14 @@ const SB1_BOTTOM_AREAS: Sidebar1Area[] = [
   { id: 'theme', label: 'Dark mode', icon: <Moon {...STROKE} /> },
 ];
 
-const Sidebar1Demo: React.FC<{ variant?: Variant }> = ({ variant }) => {
+const Sidebar1Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => {
   const [dark, setDark] = useState<boolean | null>(null);
   return (
     <div
       className="flex h-[880px] justify-center"
       data-theme={dark === null ? undefined : dark ? 'dark' : 'light'}
     >
-      <Sidebar1
+      <Sidebar1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         areas={SB1_AREAS}
         bottomAreas={SB1_BOTTOM_AREAS}
         assistant={{ label: 'AI Assistant', shortcut: ['⌘', 'Y'] }}
@@ -3953,14 +3953,14 @@ const SB2_WORKSPACE_ACTIONS: WorkspaceAction[] = [
   { id: 'sign-out', label: 'Sign Out', icon: <LogOut {...STROKE} /> },
 ];
 
-const Sidebar2Demo: React.FC<{ variant?: Variant }> = ({ variant }) => {
+const Sidebar2Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => {
   const [dark, setDark] = useState<boolean | null>(null);
   return (
     <div
       className="flex h-[880px] justify-center"
       data-theme={dark === null ? undefined : dark ? 'dark' : 'light'}
     >
-      <Sidebar2
+      <Sidebar2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         groups={SB2_GROUPS}
         bottomGroup={SB2_BOTTOM_GROUP}
         workspace={{ name: 'Locally inc.' }}
@@ -4308,14 +4308,14 @@ const SB3_BOTTOM_AREAS: Sidebar3Area[] = [
   { id: 'theme', label: 'Dark mode', icon: <Moon {...STROKE} /> },
 ];
 
-const Sidebar3Demo: React.FC<{ variant?: Variant }> = ({ variant }) => {
+const Sidebar3Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => {
   const [dark, setDark] = useState<boolean | null>(null);
   return (
     <div
       className="flex h-[780px] justify-center py-6"
       data-theme={dark === null ? undefined : dark ? 'dark' : 'light'}
     >
-      <Sidebar3
+      <Sidebar3 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         areas={SB3_AREAS}
         bottomAreas={SB3_BOTTOM_AREAS}
         assistant={{ label: 'AI Assistant', shortcut: ['⌘', 'Y'] }}
@@ -5008,14 +5008,14 @@ const SB4_BOTTOM_GROUP: Sidebar4Group = {
   ],
 };
 
-const Sidebar4Demo: React.FC<{ variant?: Variant }> = ({ variant }) => {
+const Sidebar4Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => {
   const [theme, setTheme] = useState<ThemeOptionValue>('system');
   return (
     <div
       className="flex h-[940px] justify-center py-5"
       data-theme={theme === 'system' ? undefined : theme}
     >
-      <Sidebar4
+      <Sidebar4 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         groups={SB4_GROUPS}
         bottomGroup={SB4_BOTTOM_GROUP}
         workspace={{ name: 'Northwind Studio' }}
@@ -5457,9 +5457,9 @@ function SimpleComposer1({
   );
 }
 
-const SimpleComposer1Demo: React.FC<{ variant?: Variant }> = ({ variant }) => (
+const SimpleComposer1Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="flex w-full items-center justify-center px-4 py-12">
-    <SimpleComposer1 variant={variant === 'modern' ? 'modern' : 'classic'} onVoiceMode={() => {}} />
+    <SimpleComposer1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} variant={variant === 'modern' ? 'modern' : 'classic'} onVoiceMode={() => {}} />
   </div>
 );
 
@@ -5986,9 +5986,9 @@ function SimpleComposer2({
   );
 }
 
-const SimpleComposer2Demo: React.FC<{ variant?: Variant }> = ({ variant }) => (
+const SimpleComposer2Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="flex w-full items-end justify-center px-4 pt-[230px] pb-12">
-    <SimpleComposer2 variant={variant === 'modern' ? 'modern' : 'classic'} onVoiceMode={() => {}} />
+    <SimpleComposer2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} variant={variant === 'modern' ? 'modern' : 'classic'} onVoiceMode={() => {}} />
   </div>
 );
 
@@ -6563,9 +6563,9 @@ function SimpleComposer3({
   );
 }
 
-const SimpleComposer3Demo: React.FC<{ variant?: Variant }> = ({ variant }) => (
+const SimpleComposer3Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="flex w-full items-end justify-center px-4 pt-[230px] pb-12">
-    <SimpleComposer3
+    <SimpleComposer3 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       agent={{ name: 'Aether' }}
       variant={variant === 'modern' ? 'modern' : 'classic'}
       onVoiceMode={() => {}}
@@ -6977,9 +6977,9 @@ const ST1_COLUMNS: SimpleTable1Column<CustomerRow>[] = [
   },
 ];
 
-const SimpleTable1Demo: React.FC<{ variant?: Variant }> = ({ variant }) => (
+const SimpleTable1Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="mx-auto w-full max-w-[688px] px-4 py-10">
-    <SimpleTable1
+    <SimpleTable1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       columns={ST1_COLUMNS}
       rows={ST1_ROWS.slice(0, 4)}
       rowKey={(r) => r.id}
@@ -7674,9 +7674,9 @@ const ST2_COLUMNS: SimpleTable2Column<IntegrationRow>[] = [
   },
 ];
 
-const SimpleTable2Demo: React.FC<{ variant?: Variant }> = ({ variant }) => (
+const SimpleTable2Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="mx-auto w-full max-w-[708px] px-4 py-10">
-    <SimpleTable2
+    <SimpleTable2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       columns={ST2_COLUMNS}
       rows={ST2_ROWS}
       rowKey={(r) => r.id}
@@ -7690,7 +7690,7 @@ const SimpleTable2Demo: React.FC<{ variant?: Variant }> = ({ variant }) => (
 // Batch 7 Export
 // ============================================================================
 
-export const BATCH_7: Record<string, React.FC<{ variant?: 'classic' | 'modern' }>> = {
+export const BATCH_7: Record<string, React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }>> = {
   'promotional-modal-1': PromotionalModal1Demo,
   'promotional-modal-2': PromotionalModal2Demo,
   'selective-table-1': SelectiveTable1Demo,

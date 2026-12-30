@@ -261,7 +261,7 @@ const FOCUS_RING =
 // 1. add-menu-1 (reuses AddMenu + DEFAULT_ACTIONS from ../composer-menus-1)
 // ============================================================================
 
-function AddMenu1Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function AddMenu1Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[460px] w-full items-center justify-center py-8">
       <AddMenu groups={DEFAULT_ACTIONS} variant={variant || 'classic'} />
@@ -616,10 +616,10 @@ const DEFAULT_ASSISTANTS: AssistantItem[] = [
   },
 ];
 
-function AiAssistantCard1Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function AiAssistantCard1Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="mx-auto w-full max-w-[480px] px-4 py-10">
-      <AiAssistantCards
+      <AiAssistantCards autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         assistants={DEFAULT_ASSISTANTS}
         label="Your assistants"
         onChat={() => {}}
@@ -1409,10 +1409,10 @@ const DEFAULT_ACCOUNTS: AccountRow[] = [
 const defaultExplainAccount = (row: AccountRow) =>
   new Promise<string>((res) => setTimeout(() => res(row.explanation), 1200));
 
-function AiAssistedTable1Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function AiAssistedTable1Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="mx-auto w-full max-w-[708px] px-4 py-10">
-      <AiAssistedTable
+      <AiAssistedTable autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         columns={DEFAULT_TABLE_COLUMNS}
         rows={DEFAULT_ACCOUNTS}
         rowKey={(r) => r.id}
@@ -1866,10 +1866,10 @@ const defaultAskExplanation = async (q: string) => {
   return 'In short: Vertex brings your accounts, reports and approvals into one workspace, and its agents flag anything unusual before it becomes a problem.';
 };
 
-function AiExplanationDemo({ variant }: { variant?: 'classic' | 'modern' }) {
+function AiExplanationDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[560px] w-full items-start justify-center px-4 pt-12 pb-8">
-      <AiExplanation
+      <AiExplanation autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         subject="Vertex"
         explanation={DEFAULT_EXPLANATION}
         ask={defaultAskExplanation}
@@ -3551,11 +3551,16 @@ export function AiPromptComposer3({
   );
 }
 
-function ComposerStage({ children }: { children: React.ReactNode }) {
+function ComposerStage({ children, compact }: { children: React.ReactNode; compact?: boolean }) {
   const spacer =
     'basis-6 transition-[flex-grow] duration-(--dur-slow) ease-(--ease-out) motion-reduce:transition-none';
   return (
-    <div className="group/stage flex min-h-[540px] w-full flex-col items-center px-4">
+    <div
+      className={cn(
+        'group/stage flex w-full flex-col items-center px-4',
+        compact ? 'min-h-[220px]' : 'min-h-[540px]'
+      )}
+    >
       <div aria-hidden="true" className={`${spacer} grow group-has-[[data-menu]]/stage:grow-0`} />
       {children}
       <div aria-hidden="true" className={`${spacer} grow`} />
@@ -3563,10 +3568,10 @@ function ComposerStage({ children }: { children: React.ReactNode }) {
   );
 }
 
-function AiPromptComposer2Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function AiPromptComposer2Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
-    <ComposerStage>
-      <AiPromptComposer2
+    <ComposerStage compact={!autoplay}>
+      <AiPromptComposer2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         mentions={DEFAULT_MENTIONS}
         peopleLabel="People in Locally inc."
         actions={DEFAULT_ACTIONS}
@@ -3578,10 +3583,10 @@ function AiPromptComposer2Demo({ variant }: { variant?: 'classic' | 'modern' }) 
   );
 }
 
-function AiPromptComposer3Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function AiPromptComposer3Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
-    <ComposerStage>
-      <AiPromptComposer3
+    <ComposerStage compact={!autoplay}>
+      <AiPromptComposer3 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         mentions={DEFAULT_MENTIONS}
         peopleLabel="People in Locally inc."
         actions={DEFAULT_ACTIONS}
@@ -4785,9 +4790,9 @@ const DEFAULT_REDLINES: RedlineItem[] = [
   },
 ];
 
-function AiSuggestedRedlineDemo({ variant }: { variant?: 'classic' | 'modern' }) {
+function AiSuggestedRedlineDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
-    <AiSuggestedRedline
+    <AiSuggestedRedline autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       items={DEFAULT_REDLINES}
       variant={variant || 'classic'}
       className="pb-10"
@@ -4971,7 +4976,7 @@ export function AppearanceSwitch({
   );
 }
 
-function AppearanceSwitchDemo({ variant }: { variant?: 'classic' | 'modern' }) {
+function AppearanceSwitchDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   const [mode, setMode] = useState<AppearanceMode>('light');
   const resolvedMode = useResolvedAppearance(mode);
   return (
@@ -4993,7 +4998,7 @@ function AppearanceSwitchDemo({ variant }: { variant?: 'classic' | 'modern' }) {
         )}
         style={{ colorScheme: resolvedMode }}
       >
-        <AppearanceSwitch
+        <AppearanceSwitch autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
           value={mode}
           onValueChange={setMode}
           variant={variant === 'modern' ? 'modern' : 'classic'}
@@ -5334,10 +5339,10 @@ const DEFAULT_APPS: AppCardItem[] = [
   },
 ];
 
-function ApplicationCard1Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function ApplicationCard1Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="mx-auto w-full max-w-[480px] px-4 py-10">
-      <ApplicationCards apps={DEFAULT_APPS} label="Integrations" variant={variant || 'classic'} />
+      <ApplicationCards autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} apps={DEFAULT_APPS} label="Integrations" variant={variant || 'classic'} />
     </div>
   );
 }
@@ -5618,10 +5623,10 @@ const DEFAULT_EDITORS: StackPerson[] = [
   },
 ];
 
-function AvatarStackSmallDemo({ variant }: { variant?: 'classic' | 'modern' }) {
+function AvatarStackSmallDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[300px] w-full items-center justify-center px-4 py-12">
-      <AvatarStackSmall
+      <AvatarStackSmall autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         people={DEFAULT_EDITORS}
         label="Editors"
         variant={variant === 'modern' ? 'modern' : 'classic'}
@@ -6099,10 +6104,10 @@ const DEFAULT_CODE_EXAMPLE = `const [wrap, setWrap] = React.useState(false)
 </CodeBlockActions>
 <CodeBlockContent wrap={wrap}>{output}</CodeBlockContent>`;
 
-function BasicCodeBlockDemo({ variant }: { variant?: 'classic' | 'modern' }) {
+function BasicCodeBlockDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[560px] w-full items-start justify-center px-4 pt-12 pb-8">
-      <BasicCodeBlock
+      <BasicCodeBlock autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         code={DEFAULT_CODE_EXAMPLE}
         label="Wrap toggle example"
         variant={variant === 'modern' ? 'modern' : 'classic'}
@@ -6364,10 +6369,10 @@ const DEFAULT_CLOCKS: ClockEntry[] = [
   { label: 'Hanoi, Vietnam', timeZone: 'Asia/Ho_Chi_Minh' },
 ];
 
-function ClockWallDemo({ variant }: { variant?: 'classic' | 'modern' }) {
+function ClockWallDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[360px] w-full items-center justify-center px-4 py-12">
-      <ClockWall
+      <ClockWall autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         clocks={DEFAULT_CLOCKS}
         variant={variant === 'modern' ? 'modern' : 'classic'}
       />
@@ -6765,10 +6770,10 @@ export function CodeBlock2({
   );
 }
 
-function CodeBlock2Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function CodeBlock2Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[260px] w-full items-start justify-center px-4 pt-14 pb-8">
-      <CodeBlock2
+      <CodeBlock2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         dlx="shadcn@latest add table"
         variant={variant === 'modern' ? 'modern' : 'classic'}
       />
@@ -6780,7 +6785,7 @@ function CodeBlock2Demo({ variant }: { variant?: 'classic' | 'modern' }) {
 // BATCH_1 Export
 // ============================================================================
 
-export const BATCH_1: Record<string, React.FC<{ variant?: 'classic' | 'modern' }>> = {
+export const BATCH_1: Record<string, React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }>> = {
   'add-menu-1': AddMenu1Demo,
   'ai-assistant-card-1': AiAssistantCard1Demo,
   'ai-assisted-table-1': AiAssistedTable1Demo,

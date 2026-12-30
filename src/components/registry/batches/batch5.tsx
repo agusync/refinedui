@@ -4822,54 +4822,54 @@ export function GradientButton1({
 
 const ocRefreshDemo = () => new Promise<void>((r) => setTimeout(r, 900));
 
-export const BATCH_5: Record<string, React.FC<{ variant?: 'classic' | 'modern' }>> = {
-  'overview-card-3': ({ variant }) => (
-    <OverviewCard3
+export const BATCH_5: Record<string, React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }>> = {
+  'overview-card-3': ({ variant, autoplay, demoRef, onDemoChange }) => (
+    <OverviewCard3 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       metrics={OC3_METRICS}
       periods={OC3_PERIODS}
       onRefresh={ocRefreshDemo}
       variant={variant}
     />
   ),
-  'overview-card-4': ({ variant }) => (
-    <OverviewCard4
+  'overview-card-4': ({ variant, autoplay, demoRef, onDemoChange }) => (
+    <OverviewCard4 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       metrics={OC4_METRICS}
       periods={OC3_PERIODS}
       onRefresh={ocRefreshDemo}
       variant={variant}
     />
   ),
-  'overview-card-5': ({ variant }) => (
-    <OverviewCard5
+  'overview-card-5': ({ variant, autoplay, demoRef, onDemoChange }) => (
+    <OverviewCard5 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       periods={OC5_PERIODS}
       metrics={OC5_METRICS}
       defaultPeriod="12m"
       variant={variant}
     />
   ),
-  'overview-item-1': ({ variant }) => (
-    <OverviewItem1 label="Total Invested" periods={OI1_PERIODS} variant={variant} />
+  'overview-item-1': ({ variant, autoplay, demoRef, onDemoChange }) => (
+    <OverviewItem1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} label="Total Invested" periods={OI1_PERIODS} variant={variant} />
   ),
-  'payment-cards': ({ variant }) => (
-    <PaymentCards defaultCards={PC_DEFAULT_CARDS} variant={variant} />
+  'payment-cards': ({ variant, autoplay, demoRef, onDemoChange }) => (
+    <PaymentCards autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} defaultCards={PC_DEFAULT_CARDS} variant={variant} />
   ),
-  'payment-stack-small': ({ variant }) => (
-    <PaymentStackSmall cards={PSS_CARDS} variant={variant} />
+  'payment-stack-small': ({ variant, autoplay, demoRef, onDemoChange }) => (
+    <PaymentStackSmall autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} cards={PSS_CARDS} variant={variant} />
   ),
-  'paywall-1': ({ variant }) => <Paywall1 {...PAYWALL1_DEFAULT} variant={variant} />,
-  'paywall-2': ({ variant }) => <Paywall2 {...PAYWALL2_DEFAULT} variant={variant} />,
-  'paywall-3': ({ variant }) => <Paywall3 {...PAYWALL3_DEFAULT} variant={variant} />,
-  'paywall-4': ({ variant }) => (
-    <Paywall4 {...PAYWALL4_DEFAULT} onPlayDemo={() => {}} variant={variant} />
+  'paywall-1': ({ variant, autoplay, demoRef, onDemoChange }) => <Paywall1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} {...PAYWALL1_DEFAULT} variant={variant} />,
+  'paywall-2': ({ variant, autoplay, demoRef, onDemoChange }) => <Paywall2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} {...PAYWALL2_DEFAULT} variant={variant} />,
+  'paywall-3': ({ variant, autoplay, demoRef, onDemoChange }) => <Paywall3 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} {...PAYWALL3_DEFAULT} variant={variant} />,
+  'paywall-4': ({ variant, autoplay, demoRef, onDemoChange }) => (
+    <Paywall4 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} {...PAYWALL4_DEFAULT} onPlayDemo={() => {}} variant={variant} />
   ),
-  'testimonial-card-1': ({ variant }) => (
-    <TestimonialCard1 testimonials={TESTIMONIAL_DEFAULT} variant={variant} />
+  'testimonial-card-1': ({ variant, autoplay, demoRef, onDemoChange }) => (
+    <TestimonialCard1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} testimonials={TESTIMONIAL_DEFAULT} variant={variant} />
   ),
-  'navigation-bar-1': ({ variant }) => {
+  'navigation-bar-1': ({ variant, autoplay, demoRef, onDemoChange }) => {
     const [current, setCurrent] = useState('#home');
     const [appearance, setAppearance] = useState<'light' | 'dark'>('light');
     return (
-      <NavigationBar1
+      <NavigationBar1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         current={current}
         onItemClick={(item, e) => {
           e.preventDefault();
@@ -4881,7 +4881,7 @@ export const BATCH_5: Record<string, React.FC<{ variant?: 'classic' | 'modern' }
       />
     );
   },
-  'gradient-button-1': ({ variant }) => (
-    <GradientButton1 variant={variant}>Get Access</GradientButton1>
+  'gradient-button-1': ({ variant, autoplay, demoRef, onDemoChange }) => (
+    <GradientButton1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} variant={variant}>Get Access</GradientButton1>
   ),
 };

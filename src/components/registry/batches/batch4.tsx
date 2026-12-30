@@ -683,11 +683,11 @@ const GALLERY_GRADIENTS: GalleryCardItem[] = [
   },
 ];
 
-function GalleryCard4Demo({ variant }: { variant?: BatchVariant }) {
+function GalleryCard4Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   const onDownload = () => new Promise<void>((res) => setTimeout(res, 1400));
   return (
     <div className="mx-auto w-full max-w-[790px] px-4 py-10">
-      <Gallery4
+      <Gallery4 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         items={GALLERY_GRADIENTS.slice(0, 2)}
         label="Gradients"
         onDownload={onDownload}
@@ -1278,10 +1278,10 @@ function IntegrationDropdown({
   );
 }
 
-function IntegrationDropdownDemo({ variant }: { variant?: BatchVariant }) {
+function IntegrationDropdownDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center px-4 py-12">
-      <IntegrationDropdown
+      <IntegrationDropdown autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         name="Intercom"
         icon={<IntercomIcon />}
         siteUrl="https://www.intercom.com"
@@ -1704,10 +1704,10 @@ const INTEGRATIONS_1: IntegrationItem[] = [
   },
 ];
 
-function IntegrationCards1Demo({ variant }: { variant?: BatchVariant }) {
+function IntegrationCards1Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[520px] w-full items-center justify-center px-4 py-12">
-      <IntegrationCards1 integrations={INTEGRATIONS_1} variant={variant} />
+      <IntegrationCards1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} integrations={INTEGRATIONS_1} variant={variant} />
     </div>
   );
 }
@@ -2021,10 +2021,10 @@ const INTEGRATIONS_2: IntegrationItem[] = [
   },
 ];
 
-function IntegrationCards2Demo({ variant }: { variant?: BatchVariant }) {
+function IntegrationCards2Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[520px] w-full items-center justify-center px-4 py-12">
-      <IntegrationCards2 integrations={INTEGRATIONS_2} variant={variant} />
+      <IntegrationCards2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} integrations={INTEGRATIONS_2} variant={variant} />
     </div>
   );
 }
@@ -2294,10 +2294,10 @@ const LIST_ITEMS: ListItemData[] = [
   },
 ];
 
-function ListItemCard1Demo({ variant }: { variant?: BatchVariant }) {
+function ListItemCard1Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="mx-auto w-full max-w-[480px] px-4 py-10">
-      <ListItemCards items={LIST_ITEMS.slice(0, 3)} label="Featured items" variant={variant} />
+      <ListItemCards autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} items={LIST_ITEMS.slice(0, 3)} label="Featured items" variant={variant} />
     </div>
   );
 }
@@ -2829,7 +2829,7 @@ function LoginModal({
   );
 }
 
-function LoginModal1Demo({ variant }: { variant?: BatchVariant }) {
+function LoginModal1Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   const [open, setOpen] = useState(true);
   return (
     <div className="grid min-h-[620px] w-full place-items-center px-4 py-10">
@@ -2842,7 +2842,7 @@ function LoginModal1Demo({ variant }: { variant?: BatchVariant }) {
           Sign in
         </button>
       )}
-      <LoginModal inline variant={variant} open={open} onOpenChange={setOpen} />
+      <LoginModal autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} inline variant={variant} open={open} onOpenChange={setOpen} />
     </div>
   );
 }
@@ -3503,15 +3503,15 @@ const DOCK_APPS: DockApp[] = [
   ),
 ];
 
-function MarqueeAppDockDemo({ variant }: { variant?: BatchVariant }) {
-  return <MarqueeAppDock apps={DOCK_APPS} variant={variant} newTab className="pb-10" />;
+function MarqueeAppDockDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
+  return <MarqueeAppDock autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} apps={DOCK_APPS} variant={variant} newTab className="pb-10" />;
 }
 
 /* ========================================================================== */
 /* 8. mention-menu-1 & 9. model-fusion-menu-1                                 */
 /* ========================================================================== */
 
-function MentionMenu1Demo({ variant }: { variant?: BatchVariant }) {
+function MentionMenu1Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[460px] w-full items-center justify-center py-8">
       <MentionMenu
@@ -3523,7 +3523,7 @@ function MentionMenu1Demo({ variant }: { variant?: BatchVariant }) {
   );
 }
 
-function ModelFusionMenu1Demo({ variant }: { variant?: BatchVariant }) {
+function ModelFusionMenu1Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[460px] w-full items-center justify-center py-8">
       <ModelFusionMenu
@@ -4197,10 +4197,10 @@ function NoteActionDropdown({
   );
 }
 
-function NoteActionDropdownDemo({ variant }: { variant?: BatchVariant }) {
+function NoteActionDropdownDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center px-4 py-12">
-      <NoteActionDropdown
+      <NoteActionDropdown autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         title="Q3 planning"
         onOpen={() => {}}
         onEdit={() => {}}
@@ -4463,10 +4463,10 @@ function NoteEditorDropdown({
   );
 }
 
-function NoteEditorDropdownDemo({ variant }: { variant?: BatchVariant }) {
+function NoteEditorDropdownDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[620px] w-full items-center justify-center px-4 py-12">
-      <NoteEditorDropdown inline variant={variant} />
+      <NoteEditorDropdown autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} inline variant={variant} />
     </div>
   );
 }
@@ -5187,11 +5187,11 @@ const OVERVIEW_PERIODS: PeriodOption[] = [
   { id: '30d', label: '30d', name: 'Last 30 days' },
 ];
 
-function OverviewCard1Demo({ variant }: { variant?: BatchVariant }) {
+function OverviewCard1Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   const onRefresh = () => new Promise<void>((res) => setTimeout(res, 900));
   return (
     <div className="flex min-h-[460px] w-full items-start justify-center px-4 pt-12">
-      <OverviewCard1
+      <OverviewCard1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         metrics={OVERVIEW_1_METRICS}
         periods={OVERVIEW_PERIODS}
         onRefresh={onRefresh}
@@ -5852,11 +5852,11 @@ const OVERVIEW_2_METRICS: Overview2Metric[] = [
   },
 ];
 
-function OverviewCard2Demo({ variant }: { variant?: BatchVariant }) {
+function OverviewCard2Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   const onRefresh = () => new Promise<void>((res) => setTimeout(res, 900));
   return (
     <div className="flex min-h-[470px] w-full items-start justify-center px-4 pt-12 pb-8">
-      <OverviewCard2
+      <OverviewCard2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         metrics={OVERVIEW_2_METRICS}
         periods={OVERVIEW_PERIODS}
         onRefresh={onRefresh}
@@ -5870,7 +5870,7 @@ function OverviewCard2Demo({ variant }: { variant?: BatchVariant }) {
 /* Batch 4 Export                                                             */
 /* ========================================================================== */
 
-export const BATCH_4: Record<string, React.FC<{ variant?: 'classic' | 'modern' }>> = {
+export const BATCH_4: Record<string, React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }>> = {
   'gallery-card-4': GalleryCard4Demo,
   'integration-cards-1': IntegrationCards1Demo,
   'integration-cards-2': IntegrationCards2Demo,

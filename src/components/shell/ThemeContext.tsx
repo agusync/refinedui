@@ -15,6 +15,8 @@ interface ThemeContextValue {
   setRadius: (r: number) => void;
   fontChoice: FontChoice;
   setFontChoice: (f: FontChoice) => void;
+  customizeOpen: boolean;
+  setCustomizeOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
@@ -45,6 +47,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const saved = localStorage.getItem('rui-font');
     return saved === 'serif' || saved === 'mono' ? saved : 'sans';
   });
+
+  const [customizeOpen, setCustomizeOpen] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -97,6 +101,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         setRadius,
         fontChoice,
         setFontChoice,
+        customizeOpen,
+        setCustomizeOpen,
       }}
     >
       {children}

@@ -232,7 +232,7 @@ function AppearanceSwitch2({
   );
 }
 
-const AppearanceSwitch2Demo: React.FC<{ variant?: Variant }> = ({ variant }) => {
+const AppearanceSwitch2Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => {
   const [mode, setMode] = useState<'light' | 'dark'>('light');
   return (
     <div className="relative flex w-full overflow-hidden">
@@ -253,7 +253,7 @@ const AppearanceSwitch2Demo: React.FC<{ variant?: Variant }> = ({ variant }) => 
         )}
         style={{ colorScheme: mode }}
       >
-        <AppearanceSwitch2
+        <AppearanceSwitch2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
           value={mode}
           onValueChange={setMode}
           variant={variant === 'modern' ? 'modern' : 'classic'}
@@ -488,9 +488,9 @@ function PricingCard3({
   );
 }
 
-const PricingCard3Demo: React.FC<{ variant?: Variant }> = ({ variant }) => (
+const PricingCard3Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="mx-auto flex w-full max-w-[332px] justify-center px-4 py-10">
-    <PricingCard3
+    <PricingCard3 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       plan={PRICING_3_PLANS[1]}
       variant={variant === 'modern' ? 'modern' : 'classic'}
     />
@@ -925,7 +925,7 @@ function StepCard1({
   );
 }
 
-const StepCard1Demo: React.FC<{ variant?: Variant }> = ({ variant }) => {
+const StepCard1Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => {
   const style: Variant = variant === 'modern' ? 'modern' : 'classic';
   return (
     <div className="mx-auto flex w-full max-w-[371px] justify-center px-4 py-10">
@@ -998,7 +998,7 @@ function StepCard2({
   );
 }
 
-const StepCard2Demo: React.FC<{ variant?: Variant }> = ({ variant }) => {
+const StepCard2Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => {
   const style: Variant = variant === 'modern' ? 'modern' : 'classic';
   return (
     <div className="mx-auto flex w-full max-w-[371px] justify-center px-4 py-10">
@@ -1511,9 +1511,9 @@ function AgentChatMenu({
   );
 }
 
-const AgentChatMenuDemo: React.FC<{ variant?: Variant }> = ({ variant }) => (
+const AgentChatMenuDemo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="flex w-full justify-center px-6 py-12">
-    <AgentChatMenu
+    <AgentChatMenu autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       inline
       agents={CHAT_AGENTS}
       onManage={() => {}}
@@ -1830,9 +1830,9 @@ function ChatLayoutMenu({
   );
 }
 
-const ChatLayoutMenuDemo: React.FC<{ variant?: Variant }> = ({ variant }) => (
+const ChatLayoutMenuDemo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="flex w-full justify-center px-6 py-12">
-    <ChatLayoutMenu inline variant={variant === 'modern' ? 'modern' : 'classic'} />
+    <ChatLayoutMenu autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} inline variant={variant === 'modern' ? 'modern' : 'classic'} />
   </div>
 );
 
@@ -2065,7 +2065,7 @@ function VideoCard1({
   );
 }
 
-const VideoCard1Demo: React.FC<{ variant?: Variant }> = ({ variant }) => (
+const VideoCard1Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="mx-auto flex w-full max-w-[562px] justify-center px-4 py-10">
     <VideoCard1
       src="/videos/mesh-gradient.mp4"
@@ -2382,9 +2382,9 @@ function ProfileCard1({
   );
 }
 
-const ProfileCard1Demo: React.FC<{ variant?: Variant }> = ({ variant }) => (
+const ProfileCard1Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="mx-auto flex w-full max-w-[572px] justify-center px-4 py-10">
-    <ProfileCard1
+    <ProfileCard1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       name="Mira Castell"
       title="Lead UX Researcher & Project Manager"
       links={PROFILE_LINKS}
@@ -2650,9 +2650,9 @@ function TestimonialCard2({
   );
 }
 
-const TestimonialCard2Demo: React.FC<{ variant?: Variant }> = ({ variant }) => (
+const TestimonialCard2Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="mx-auto flex w-full max-w-[512px] justify-center px-4 py-12">
-    <TestimonialCard2
+    <TestimonialCard2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       testimonials={TESTIMONIALS_2}
       variant={variant === 'modern' ? 'modern' : 'classic'}
     />
@@ -2829,9 +2829,9 @@ function AskAiButtonRow({
 const ASK_AI_QUESTION =
   'Tell me about Northwind (https://northwind.app), the AI-native CRM: what it does, how pricing works, and whether it fits a sales team of ten.';
 
-const AskAiButtonRowDemo: React.FC<{ variant?: Variant }> = ({ variant }) => (
+const AskAiButtonRowDemo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="flex w-full justify-center px-4 py-14">
-    <AskAiButtonRow
+    <AskAiButtonRow autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       label="Ask your AI about Northwind:"
       prompt={ASK_AI_QUESTION}
       variant={variant === 'modern' ? 'modern' : 'classic'}
@@ -3063,9 +3063,9 @@ function PricingCard2({
   );
 }
 
-const PricingCard2Demo: React.FC<{ variant?: Variant }> = ({ variant }) => (
+const PricingCard2Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="mx-auto flex w-full max-w-[324px] justify-center px-4 py-10">
-    <PricingCard2
+    <PricingCard2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       plan={PRICING_2_PLANS[1]}
       variant={variant === 'modern' ? 'modern' : 'classic'}
     />
@@ -3518,9 +3518,9 @@ function PricingPlans({
   );
 }
 
-const PricingCard1Demo: React.FC<{ variant?: Variant }> = ({ variant }) => (
+const PricingCard1Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="flex w-full justify-center px-4 py-10">
-    <PricingPlans plans={PRICING_1_PLANS} variant={variant || 'classic'} />
+    <PricingPlans autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} plans={PRICING_1_PLANS} variant={variant || 'classic'} />
   </div>
 );
 
@@ -3790,9 +3790,9 @@ function ProgressTrail1({
   );
 }
 
-const ProgressTrail1Demo: React.FC<{ variant?: Variant }> = ({ variant }) => (
+const ProgressTrail1Demo: React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }> = ({ variant, autoplay, demoRef, onDemoChange }) => (
   <div className="flex w-full justify-center px-4 py-16">
-    <ProgressTrail1
+    <ProgressTrail1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
       steps={TRAIL_STEPS}
       current={1}
       variant={variant === 'modern' ? 'modern' : 'classic'}
@@ -3804,7 +3804,7 @@ const ProgressTrail1Demo: React.FC<{ variant?: Variant }> = ({ variant }) => (
 // Registry Export
 // ---------------------------------------------------------------------------
 
-export const BATCH_6: Record<string, React.FC<{ variant?: 'classic' | 'modern' }>> = {
+export const BATCH_6: Record<string, React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }>> = {
   'appearance-switch-2': AppearanceSwitch2Demo,
   'pricing-card-3': PricingCard3Demo,
   'step-card-1': StepCard1Demo,

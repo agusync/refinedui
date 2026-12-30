@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import {
   ArrowUp,
@@ -9,20 +9,32 @@ import {
   Maximize2,
   Minimize2,
   Monitor,
+  Pause,
+  Play,
+  Power,
+  RotateCcw,
   SlidersHorizontal,
   Smartphone,
 } from 'lucide-react';
 import { COMPONENTS_META } from '../data/componentsMeta';
-import { REGISTRY } from '../components/registry/registry';
+import { DemoHandle, REGISTRY } from '../components/registry/registry';
 import { useTheme } from '../components/shell/ThemeContext';
 import { PlaceholderPage } from './PlaceholderPage';
 
 export function ComponentDetailPage() {
   const { slug = '' } = useParams<{ slug: string }>();
-  const { uiStyle, setUiStyle } = useTheme();
+  const { uiStyle, setCustomizeOpen } = useTheme();
   const [tab, setTab] = useState<'preview' | 'code'>('preview');
   const [viewport, setViewport] = useState<'desktop' | 'mobile'>('desktop');
   const [expanded, setExpanded] = useState(false);
+  const [demoEnabled, setDemoEnabled] = useState(true);
+  const [demoPlaying, setDemoPlaying] = useState(true);
+  const demoRef = useRef<DemoHandle>(null);
+
+  useEffect(() => {
+    setDemoEnabled(true);
+    setDemoPlaying(true);
+  }, [slug]);
 
   const meta = COMPONENTS_META[slug];
   const Comp = REGISTRY[slug];
@@ -120,11 +132,11 @@ export function Example() {
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => setUiStyle(uiStyle === 'classic' ? 'modern' : 'classic')}
+                onClick={() => setCustomizeOpen(true)}
                 className="hairline inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] bg-background px-2.5 text-xs font-440 text-foreground shadow-[var(--shadow-xs)] hover:bg-sidebar"
               >
                 <SlidersHorizontal className="size-3.5 text-muted-foreground" />
-                <span className="capitalize">{uiStyle}</span>
+                <span>Customize</span>
               </button>
 
               <div className="hairline hidden h-8 items-center rounded-[8px] bg-sidebar p-0.5 sm:inline-flex">
@@ -166,23 +178,119 @@ export function Example() {
           </div>
 
           {tab === 'preview' ? (
-            <div className="hairline overflow-visible rounded-[12px] bg-sidebar/40">
-              <div
-                className={`flex items-center justify-center p-8 transition-all ${
-                  expanded ? 'min-h-[520px]' : 'min-h-[360px]'
-                }`}
-              >
+            <>
+              <div className="hairline overflow-visible rounded-[12px] bg-sidebar/40">
                 <div
-                  className={
-                    viewport === 'mobile'
-                      ? 'w-[375px] max-w-full flex justify-center'
-                      : 'w-full flex justify-center'
-                  }
+                  className={`flex items-center justify-center p-4 transition-all sm:p-8 ${
+                    expanded ? 'min-h-[520px]' : 'min-h-[360px]'
+                  }`}
                 >
-                  {Comp ? <Comp variant={uiStyle} /> : null}
+                  <div
+                    className={
+                      viewport === 'mobile'
+                        ? 'flex w-[375px] max-w-full justify-center'
+                        : 'flex w-full justify-center'
+                    }
+                  >
+                    {Comp ? (
+                      <Comp
+                        key={slug}
+                        variant={uiStyle}
+                        autoplay={demoEnabled}
+                        demoRef={demoRef}
+                        onDemoChange={setDemoPlaying}
+                      />
+                    ) : null}
+                  </div>
                 </div>
               </div>
-            </div>
+
+              {/* Demo Control Bar */}
+              <div className="flex flex-col items-center gap-4 pt-1 sm:flex-row sm:justify-center sm:gap-8">
+                <p
+                  className="m-0 flex items-center gap-2 px-1 text-xs leading-4 text-muted-foreground"
+                  aria-live="polite"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`size-1.5 rounded-full ${
+                      demoEnabled && demoPlaying
+                        ? 'bg-[#16a34a]'
+                        : 'bg-muted-foreground/40'
+                    }`}
+                  />
+                  <span>
+                    {!demoEnabled
+                      ? 'Demo is off'
+                      : demoPlaying
+                      ? 'Demo is playing'
+                      : 'Demo paused'}
+                  </span>
+                </p>
+
+                <div className="flex flex-wrap items-center justify-center gap-4">
+                  <button
+                    type="button"
+                    disabled={!demoEnabled}
+                    onClick={() => {
+                      if (demoPlaying) {
+                        demoRef.current?.pause?.();
+                        setDemoPlaying(false);
+                      } else {
+                        demoRef.current?.play?.();
+                        setDemoPlaying(true);
+                      }
+                    }}
+                    className="group flex cursor-pointer items-center gap-2 rounded-[6px] text-xs leading-4 text-muted-foreground outline-none hover:text-foreground focus-visible:text-foreground disabled:cursor-default disabled:opacity-50 disabled:hover:text-muted-foreground"
+                  >
+                    <span className="grid size-6 shrink-0 place-items-center rounded-[6px] border-[0.5px] border-border bg-background text-foreground shadow-xs transition-colors duration-[var(--dur-fast)] group-hover:bg-sidebar-accent group-disabled:group-hover:bg-background">
+                      {demoPlaying ? (
+                        <Pause className="size-3.5" strokeWidth={1.5} />
+                      ) : (
+                        <Play className="size-3.5" strokeWidth={1.5} />
+                      )}
+                    </span>
+                    <span>{demoPlaying ? 'Pause Demo' : 'Play Demo'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!demoEnabled) setDemoEnabled(true);
+                      demoRef.current?.replay?.();
+                      setDemoPlaying(true);
+                    }}
+                    className="group flex cursor-pointer items-center gap-2 rounded-[6px] text-xs leading-4 text-muted-foreground outline-none hover:text-foreground focus-visible:text-foreground"
+                  >
+                    <span className="grid size-6 shrink-0 place-items-center rounded-[6px] border-[0.5px] border-border bg-background text-foreground shadow-xs transition-colors duration-[var(--dur-fast)] group-hover:bg-sidebar-accent">
+                      <RotateCcw className="size-3.5" strokeWidth={1.5} />
+                    </span>
+                    <span>Replay</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    aria-pressed={!demoEnabled}
+                    onClick={() => {
+                      if (demoEnabled) {
+                        demoRef.current?.stop?.();
+                        setDemoEnabled(false);
+                        setDemoPlaying(false);
+                      } else {
+                        setDemoEnabled(true);
+                        setDemoPlaying(true);
+                      }
+                    }}
+                    className="group flex cursor-pointer items-center gap-2 rounded-[6px] text-xs leading-4 text-muted-foreground outline-none hover:text-foreground focus-visible:text-foreground"
+                  >
+                    <span className="grid size-6 shrink-0 place-items-center rounded-[6px] border-[0.5px] border-border bg-background text-foreground shadow-xs transition-colors duration-[var(--dur-fast)] group-hover:bg-sidebar-accent">
+                      <Power className="size-3.5" strokeWidth={1.5} />
+                    </span>
+                    <span>{demoEnabled ? 'Turn Demo Off' : 'Turn Demo On'}</span>
+                  </button>
+                </div>
+              </div>
+            </>
           ) : (
             <pre className="hairline font-mono-ui overflow-x-auto rounded-[12px] bg-sidebar p-4 text-xs leading-5 text-foreground">
               <code>{codeSnippet}</code>

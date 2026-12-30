@@ -518,7 +518,7 @@ export function SimpleWorkflowCard({
 // 2. skills-menu-1
 // ---------------------------------------------------------------------------
 
-function SkillsMenu1Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function SkillsMenu1Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[460px] w-full items-center justify-center py-8">
       <SkillsMenu skills={DEFAULT_SKILLS} variant={variant} />
@@ -1025,10 +1025,10 @@ export function SortingDropdown({
   );
 }
 
-function SortingDropdownDemo({ variant }: { variant?: 'classic' | 'modern' }) {
+function SortingDropdownDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex min-h-[400px] w-full items-center justify-center px-4 py-12">
-      <SortingDropdown
+      <SortingDropdown autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         fields={DEFAULT_SORT_FIELDS}
         defaultSort={{ field: 'status', direction: 'asc' }}
         inline={true}
@@ -1248,11 +1248,11 @@ export function SteelButton({
   );
 }
 
-function SteelButtonDemo({ variant }: { variant?: 'classic' | 'modern' }) {
+function SteelButtonDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   const [count, setCount] = useState(0);
   return (
     <div className="flex min-h-[260px] w-full flex-col items-center justify-center gap-4 px-4 py-12">
-      <SteelButton shortcut="G" onClick={() => setCount((c) => c + 1)} variant={variant}>
+      <SteelButton autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} shortcut="G" onClick={() => setCount((c) => c + 1)} variant={variant}>
         Get Access
       </SteelButton>
       <p className="m-0 h-4 text-xs leading-4 text-muted-foreground" aria-live="polite">
@@ -1918,10 +1918,10 @@ export function StickyNote1({
   );
 }
 
-function StickyNote1Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function StickyNote1Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="relative flex min-h-[460px] w-full items-start justify-center px-4 pt-16 pb-10">
-      <StickyNote1
+      <StickyNote1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         title="Always in your hands."
         body="Claude, GPT and Gemini, with the right context and tools, are what let us get the task at hand done well."
         editors={[{ name: 'John' }, { name: 'Lisa' }, { name: 'Kate' }]}
@@ -2362,10 +2362,10 @@ export function SuggestionCard1({
   );
 }
 
-function SuggestionCard1Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function SuggestionCard1Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex w-full justify-center px-4 py-10">
-      <SuggestionCard1 suggestions={DEFAULT_SC1_SUGGESTIONS} onAction={() => {}} variant={variant} />
+      <SuggestionCard1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} suggestions={DEFAULT_SC1_SUGGESTIONS} onAction={() => {}} variant={variant} />
     </div>
   );
 }
@@ -3531,9 +3531,9 @@ export function SuggestionGallery({
   );
 }
 
-function SuggestionGalleryDemo({ variant }: { variant?: 'classic' | 'modern' }) {
+function SuggestionGalleryDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
-    <SuggestionGallery items={DEFAULT_SG_ITEMS} models={DEFAULT_SG_MODELS} variant={variant} />
+    <SuggestionGallery autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange} items={DEFAULT_SG_ITEMS} models={DEFAULT_SG_MODELS} variant={variant} />
   );
 }
 
@@ -3993,10 +3993,10 @@ export function WorkflowConnection2({
   );
 }
 
-function WorkflowConnection2Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function WorkflowConnection2Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex w-full justify-center px-4 py-10">
-      <WorkflowConnection2
+      <WorkflowConnection2 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         trigger={{
           title: 'Contract enters renewal window',
           description:
@@ -4754,10 +4754,10 @@ export function WorkflowConnection({
   );
 }
 
-function WorkflowConnectionDemo({ variant }: { variant?: 'classic' | 'modern' }) {
+function WorkflowConnectionDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex w-full justify-center px-4 py-10">
-      <WorkflowConnection
+      <WorkflowConnection autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         trigger={{
           title: 'Contract enters renewal window',
           description: (d) =>
@@ -5163,10 +5163,10 @@ export function WorkflowTrigger({
   );
 }
 
-function WorkflowTriggerDemo({ variant }: { variant?: 'classic' | 'modern' }) {
+function WorkflowTriggerDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex w-full justify-center px-4 pt-10 pb-24">
-      <WorkflowTrigger
+      <WorkflowTrigger autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         title="Contract enters renewal window"
         description={(d) =>
           `${d} days before a contract renews, the owner gets a reminder task and #sales hears about it.`
@@ -5725,11 +5725,11 @@ export function WorkspaceSwitcher1({
   );
 }
 
-function WorkspaceSwitcher1Demo({ variant }: { variant?: 'classic' | 'modern' }) {
+function WorkspaceSwitcher1Demo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex h-[480px] w-full items-start justify-center pt-10">
       <div className="w-60">
-        <WorkspaceSwitcher1
+        <WorkspaceSwitcher1 autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
           workspaces={DEFAULT_WORKSPACES}
           actions={DEFAULT_WS_ACTIONS}
           variant={variant}
@@ -5744,10 +5744,10 @@ function WorkspaceSwitcher1Demo({ variant }: { variant?: 'classic' | 'modern' })
 // Demo wrapper for simple-workflow-card
 // ---------------------------------------------------------------------------
 
-function SimpleWorkflowCardDemo({ variant }: { variant?: 'classic' | 'modern' }) {
+function SimpleWorkflowCardDemo({ variant, autoplay, demoRef, onDemoChange }: { variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }) {
   return (
     <div className="flex w-full flex-col items-center gap-4 px-4 pt-10 pb-24">
-      <SimpleWorkflowCard
+      <SimpleWorkflowCard autoplay={autoplay} demoRef={demoRef} onDemoChange={onDemoChange}
         kind="workflow"
         title="Nudge quotes before they end"
         description="How Rune writes for this workflow: short and specific. Use the customer's name and one clear ask."
@@ -5762,7 +5762,7 @@ function SimpleWorkflowCardDemo({ variant }: { variant?: 'classic' | 'modern' })
 // BATCH_8 export
 // ---------------------------------------------------------------------------
 
-export const BATCH_8: Record<string, React.FC<{ variant?: 'classic' | 'modern' }>> = {
+export const BATCH_8: Record<string, React.FC<{ variant?: "classic" | "modern"; autoplay?: boolean; demoRef?: React.Ref<any>; onDemoChange?: (playing: boolean) => void }>> = {
   'simple-workflow-card': SimpleWorkflowCardDemo,
   'skills-menu-1': SkillsMenu1Demo,
   'sorting-dropdown': SortingDropdownDemo,
