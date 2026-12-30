@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme {
+@theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -17,6 +17,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-subtle: var(--destructive-subtle);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -25,6 +26,12 @@
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
+  --radius-xs: max(0px, calc(var(--radius) - 6px * var(--radius-grow)));
+  --radius-sm: max(0px, calc(var(--radius) - 4px * var(--radius-grow)));
+  --radius-md: max(0px, calc(var(--radius) - 2px * var(--radius-grow)));
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px * var(--radius-grow));
+  --radius-2xl: calc(var(--radius) + 6px * var(--radius-grow));
   --radius-control: var(--control-radius);
 }
 
@@ -61,6 +68,7 @@
   --chart-5: #f59e0b;
   --destructive: #b91c1c;
   --destructive-foreground: #ffffff;
+  --destructive-subtle: color-mix(in oklab, #b91c1c 10%, transparent);
   --success: #047857;
   --success-foreground: #ffffff;
   --warning: #b45309;
@@ -72,7 +80,7 @@
 
   --radius: 10px;
   --radius-grow: 1;
-  --control-radius: calc(var(--radius) - 4px);
+  --control-radius: max(0px, calc(var(--radius) - 4px * var(--radius-grow)));
   --drawer-w: 360px;
 
   --font-stack-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -134,6 +142,7 @@
   --chart-5: #f43f5e;
   --destructive: #f87171;
   --destructive-foreground: #0a0a0a;
+  --destructive-subtle: color-mix(in oklab, #f87171 14%, transparent);
   --success: #34d399;
   --success-foreground: #0a0a0a;
   --warning: #fbbf24;
@@ -175,21 +184,10 @@ body {
   font-family: var(--font-stack-mono);
 }
 
-/* Subtle custom scrollbars matching Refined UI */
+* {
+  scrollbar-width: none;
+}
+
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: color-mix(in oklab, var(--foreground) 14%, transparent);
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in oklab, var(--foreground) 24%, transparent);
+  display: none;
 }

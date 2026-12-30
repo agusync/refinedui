@@ -198,7 +198,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <button
           type="button"
           onClick={() => setSearchOpen(true)}
-          className="hairline flex h-8 w-full cursor-pointer items-center justify-between rounded-[8px] bg-background px-2.5 text-[13px] text-muted-foreground shadow-[var(--shadow-xs)] transition-colors duration-[var(--dur-fast)] hover:text-foreground"
+          className="hairline flex h-7 w-full cursor-pointer items-center justify-between rounded-[6px] bg-background pr-1.5 pl-1.5 text-[13px] text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:border-ring/60 hover:text-foreground"
         >
           <span className="flex items-center gap-2">
             <Search className="size-3.5 shrink-0" />
@@ -486,7 +486,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="relative flex min-w-0 flex-1 pb-1 transition-[padding] duration-[var(--dur-slow)] ease-[var(--ease-layout)] lg:pr-1">
           <div
             ref={scrollRef}
-            className="hairline relative flex-1 overflow-y-auto overscroll-contain rounded-[12px] bg-background shadow-[var(--shadow-xs)]"
+            className="hairline relative flex-1 overflow-y-auto overscroll-contain rounded-[12px] bg-background [overflow-anchor:none]"
           >
             <div className="mx-auto w-full px-6 py-8 md:px-10 md:py-10">{children}</div>
           </div>

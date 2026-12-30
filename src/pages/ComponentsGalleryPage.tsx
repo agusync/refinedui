@@ -1,13 +1,53 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { COMPONENT_TABS, SIDEBAR_GROUPS } from '../data/navigation';
-import {
-  DEFAULT_MODELS,
-  DEFAULT_SUGGESTIONS,
-  SuggestionCards,
-} from '../components/registry/SuggestionCards';
+import { REGISTRY } from '../components/registry/registry';
 import { useTheme } from '../components/shell/ThemeContext';
+
+function LazyPreview({
+  slug,
+  variant,
+}: {
+  slug: string;
+  variant: 'classic' | 'modern';
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '250px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const Comp = REGISTRY[slug];
+
+  return (
+    <div
+      ref={ref}
+      className="flex min-h-[268px] w-full items-center justify-center overflow-hidden p-6"
+    >
+      {visible && Comp ? (
+        <div className="flex w-full items-center justify-center">
+          <Comp variant={variant} />
+        </div>
+      ) : (
+        <div className="h-24 w-48 animate-pulse rounded-[10px] bg-muted/40" />
+      )}
+    </div>
+  );
+}
 
 export function ComponentsGalleryPage() {
   const { uiStyle } = useTheme();
@@ -72,37 +112,14 @@ export function ComponentsGalleryPage() {
       {/* Gallery Grid */}
       <div role="tabpanel" className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {componentItems.map((item) => {
-          const isSuggestionCards = item.href === '/components/ai-suggestion-cards';
+          const slug = item.href.replace('/components/', '');
           return (
             <div
               key={item.href}
               className="hairline group relative flex flex-col overflow-hidden rounded-[12px] bg-sidebar/40 transition-colors hover:bg-sidebar/70"
             >
-              {/* Preview stage */}
-              <div className="flex min-h-[268px] items-center justify-center p-6">
-                {isSuggestionCards ? (
-                  <div className="w-full">
-                    <SuggestionCards
-                      items={DEFAULT_SUGGESTIONS}
-                      variant={uiStyle}
-                      models={DEFAULT_MODELS}
-                    />
-                  </div>
-                ) : (
-                  <div className="flex w-full max-w-[320px] flex-col gap-2.5 rounded-[10px] border-[0.5px] border-border bg-background p-4 shadow-[var(--shadow-sm)]">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-440 text-foreground">{item.title}</span>
-                      {item.isNew && (
-                        <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-440 text-muted-foreground">
-                          New
-                        </span>
-                      )}
-                    </div>
-                    <div className="h-2 w-3/4 rounded-full bg-muted" />
-                    <div className="h-2 w-1/2 rounded-full bg-muted/70" />
-                  </div>
-                )}
-              </div>
+              {/* Live Preview Stage */}
+              <LazyPreview slug={slug} variant={uiStyle} />
 
               {/* Card footer */}
               <div className="flex items-center justify-between border-t border-border/70 bg-background px-4 py-2.5">

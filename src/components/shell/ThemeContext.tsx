@@ -35,7 +35,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   });
 
   const [radius, setRadius] = useState<number>(() => {
-    const saved = Number(localStorage.getItem('rui-radius'));
+    const raw = localStorage.getItem('rui-radius');
+    if (raw === null) return 10;
+    const saved = Number(raw);
     return Number.isFinite(saved) && saved >= 0 ? saved : 10;
   });
 
@@ -67,7 +69,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [uiStyle]);
 
   useEffect(() => {
-    document.documentElement.style.setProperty('--radius', `${radius}px`);
+    const root = document.documentElement;
+    root.style.setProperty('--radius', `${radius}px`);
+    root.style.setProperty('--radius-grow', radius === 0 ? '0' : '1');
     localStorage.setItem('rui-radius', String(radius));
   }, [radius]);
 
